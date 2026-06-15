@@ -13,6 +13,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Loader } from "@/components/Loader";
 import { useProgress } from "@react-three/drei";
 import clsx from "clsx";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
 
@@ -101,9 +102,21 @@ const Hero: FC<HeroProps> = ({ slice }) => {
       className="hero relative h-dvh text-white text-shadow-black/30 text-shadow-lg motion-safe:h-[300vh]"
     >
       <div className="hero-scene pointer-events-none sticky top-0 h-dvh w-full">
-        <Canvas shadows="soft">
-          <Scene />
-        </Canvas>
+        <ErrorBoundary
+          fallback={
+            <div className="absolute inset-0 flex items-center justify-center bg-black/10">
+              <img
+                src="https://images.prismic.io/nimbus-keyboards/aJOiBaTt2nPbZ7yt_render_2.png?auto=format,compress"
+                alt="Aero75 Keyboard"
+                className="max-h-[60vh] w-auto object-contain opacity-80"
+              />
+            </div>
+          }
+        >
+          <Canvas shadows="soft">
+            <Scene />
+          </Canvas>
+        </ErrorBoundary>
       </div>
       <LoaderWrapper />
       <div className="hero-content absolute inset-x-0 top-0 h-dvh">

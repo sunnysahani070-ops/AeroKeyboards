@@ -1,10 +1,6 @@
-import {
-  createClient as baseCreateClient,
-  type ClientConfig,
-  type Route,
-} from "@prismicio/client";
-import { enableAutoPreviews } from "@prismicio/next";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import sm from "../slicemachine.config.json";
+import mockData from "@/data/page-content.json";
 
 /**
  * The project's Prismic repository name.
@@ -13,34 +9,27 @@ export const repositoryName =
   process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || sm.repositoryName;
 
 /**
- * A list of Route Resolver objects that define how a document's `url` field is resolved.
- *
- * {@link https://prismic.io/docs/route-resolver#route-resolver}
+ * Creates a mock Prismic client for the project's repository.
+ * Bypasses network requests and returns local mock data.
  */
-// TODO: Update the routes array to match your project's route structure.
-const routes: Route[] = [
-  // Examples:
-  // { type: "homepage", path: "/" },
-  // { type: "page", path: "/:uid" },
-];
-
-/**
- * Creates a Prismic client for the project's repository. The client is used to
- * query content from the Prismic API.
- *
- * @param config - Configuration for the Prismic client.
- */
-export const createClient = (config: ClientConfig = {}) => {
-  const client = baseCreateClient(repositoryName, {
-    routes,
-    fetchOptions:
-      process.env.NODE_ENV === "production"
-        ? { next: { tags: ["prismic"] }, cache: "force-cache" }
-        : { next: { revalidate: 5 } },
-    ...config,
-  });
-
-  enableAutoPreviews({ client });
-
-  return client;
+export const createClient = (_config: any = {}) => {
+  return {
+    getSingle: async (type: string) => {
+      if (type === "homepage") {
+        return mockData.homepage;
+      }
+      throw new Error(`Mock Client: Document of type ${type} not found`);
+    },
+    getByUID: async (type: string, uid: string) => {
+      if (type === "product") {
+        // Support both old UID (vapor75) and new UID (aero75) during transition
+        if (uid === "vapor75" || uid === "aero75") {
+          return mockData.product;
+        }
+      }
+      throw new Error(
+        `Mock Client: Document of type ${type} and UID ${uid} not found`,
+      );
+    },
+  } as any;
 };

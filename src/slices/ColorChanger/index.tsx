@@ -12,6 +12,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import { Canvas } from "@react-three/fiber";
 import { Scene } from "./Scene";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 export const KEYCAP_TEXTURES = [
   {
@@ -106,15 +107,27 @@ const ColorChanger: FC<ColorChangerProps> = ({ slice }) => {
         </text>
       </svg>
       {/* Canvas */}
-      <Canvas
-        camera={{ position: [0, 0.5, 0.5], fov: 45, zoom: 1.5 }}
-        className="-mb-[10vh] grow"
+      <ErrorBoundary
+        fallback={
+          <div className="flex h-[400px] w-full items-center justify-center bg-black/5 rounded-3xl">
+            <img
+              src="https://images.prismic.io/nimbus-keyboards/aJOiBaTt2nPbZ7yt_render_2.png?auto=format,compress"
+              alt="Aero75 Keyboard Customizer"
+              className="max-h-[300px] w-auto object-contain opacity-85"
+            />
+          </div>
+        }
       >
-        <Scene
-          selectedTextureId={selectedTextureId}
-          onAnimationComplete={handleAnimationComplete}
-        />
-      </Canvas>
+        <Canvas
+          camera={{ position: [0, 0.5, 0.5], fov: 45, zoom: 1.5 }}
+          className="-mb-[10vh] grow"
+        >
+          <Scene
+            selectedTextureId={selectedTextureId}
+            onAnimationComplete={handleAnimationComplete}
+          />
+        </Canvas>
+      </ErrorBoundary>
       <Bounded
         className="relative shrink-0"
         innerClassName="gap-6 lg:gap-8 flex flex-col lg:flex-row"

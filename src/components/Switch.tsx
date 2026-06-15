@@ -2,7 +2,7 @@ import * as THREE from "three";
 import React, { useRef } from "react";
 import { useGLTF } from "@react-three/drei";
 import { GLTF } from "three-stdlib";
-import { ThreeEvent } from "@react-three/fiber";
+import { ThreeEvent, useThree } from "@react-three/fiber";
 import gsap from "gsap";
 
 export const SOUND_MAP = {
@@ -30,6 +30,7 @@ type SwitchProps = React.ComponentProps<"group"> & {
 
 export function Switch({ color, hexColor, ...restProps }: SwitchProps) {
   const { nodes } = useGLTF("/switch.gltf") as unknown as GLTFResult;
+  const { invalidate } = useThree();
   const switchGroupRef = useRef<THREE.Group>(null);
   const stemRef = useRef<THREE.Mesh>(null);
   const isPressedRef = useRef(false);
@@ -60,12 +61,14 @@ export function Switch({ color, hexColor, ...restProps }: SwitchProps) {
       x: Math.PI / 2 + 0.1,
       duration: 0.05,
       ease: "power2.out",
+      onUpdate: invalidate,
     });
 
     gsap.to(stem.position, {
       z: 0.005,
       duration: 0.08,
       ease: "power2.out",
+      onUpdate: invalidate,
     });
 
     // Audio
@@ -91,12 +94,14 @@ export function Switch({ color, hexColor, ...restProps }: SwitchProps) {
       x: Math.PI / 2,
       duration: 0.6,
       ease: "elastic.out(1,0.3)",
+      onUpdate: invalidate,
     });
 
     gsap.to(stem.position, {
       z: 0,
       duration: 0.15,
       ease: "elastic.out(1, 0.3)",
+      onUpdate: invalidate,
     });
 
     if (audioTimeout.current) clearTimeout(audioTimeout.current);

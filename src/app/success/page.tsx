@@ -13,23 +13,32 @@ import Stripe from "stripe";
 import { Logo } from "@/components/Logo";
 import { FadeIn } from "@/components/FadeIn";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2025-07-30.basil",
-});
+const stripeKey = process.env.STRIPE_SECRET_KEY;
+const stripe = stripeKey
+  ? new Stripe(stripeKey, {
+      apiVersion: "2025-07-30.basil",
+    })
+  : null;
 
 export const metadata: Metadata = {
-  title: "Order Confirmation | Nimbus Keyboards",
+  title: "Order Confirmation | Aero Keyboards",
   description:
     "Thank you for your purchase! Your order has been confirmed and is being processed.",
 };
 
 interface SuccessPageProps {
-  searchParams: Promise<{ session_id?: string }>;
+  searchParams: Promise<{
+    session_id?: string;
+    amount?: string;
+    email?: string;
+  }>;
 }
 
 export default async function SuccessPage({ searchParams }: SuccessPageProps) {
   const resolvedSearchParams = await searchParams;
   const sessionId = resolvedSearchParams.session_id;
+  const amountParam = resolvedSearchParams.amount;
+  const emailParam = resolvedSearchParams.email;
 
   // Handle missing session ID
   if (!sessionId) {
@@ -62,17 +71,27 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
     );
   }
 
-  // Fetch session details from Stripe
+  // Fetch session details from Stripe or use mock fallback
   try {
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    let orderDetails;
 
-    const orderDetails = {
-      sessionId: session.id,
-      customerEmail: session.customer_details?.email || "",
-      amount: session.amount_total
-        ? (session.amount_total / 100).toFixed(2)
-        : "",
-    };
+    if (sessionId.startsWith("mock_session") || !stripe) {
+      const amountCents = amountParam ? parseInt(amountParam, 10) : 12999;
+      orderDetails = {
+        sessionId: sessionId,
+        customerEmail: emailParam || "customer@example.com",
+        amount: (amountCents / 100).toFixed(2),
+      };
+    } else {
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      orderDetails = {
+        sessionId: session.id,
+        customerEmail: session.customer_details?.email || "",
+        amount: session.amount_total
+          ? (session.amount_total / 100).toFixed(2)
+          : "",
+      };
+    }
 
     return (
       <div className="relative mt-20 min-h-screen bg-gradient-to-br from-gray-50 to-white">
@@ -127,7 +146,7 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
 
               <div className="flex items-center justify-between border-b border-gray-100 py-3">
                 <span className="text-gray-600">Product:</span>
-                <span className="text-gray-900">Vapor75 Keyboard</span>
+                <span className="text-gray-900">Aero75 Keyboard</span>
               </div>
 
               {orderDetails.amount && (

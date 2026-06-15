@@ -15,6 +15,7 @@ import { SOUND_MAP, Switch } from "@/components/Switch";
 import { Stage } from "@react-three/drei";
 import gsap from "gsap";
 import { LuVolume2 } from "react-icons/lu";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 /**
  * Props for `SwitchPlayground`.
@@ -98,20 +99,30 @@ const SharedCanvas = ({ color }: SharedCanvasProps) => {
         {name} <LuVolume2 />
       </button>
       {/* Canvas */}
-      <Canvas camera={{ position: [1.5, 2, 0], fov: 7 }}>
-        <Stage
-          adjustCamera
-          intensity={0.5}
-          shadows={"contact"}
-          environment="city"
-        >
-          <Switch
-            rotation={[0, Math.PI / 4, 0]}
-            color={colorName}
-            hexColor={hexColor || ""}
-          />
-        </Stage>
-      </Canvas>
+      <ErrorBoundary
+        fallback={
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/10">
+            <span className="text-gray-400 text-xs font-semibold tracking-wider uppercase mb-1">Switch Model</span>
+            <span className="text-white text-2xl font-bold uppercase mb-2">{name}</span>
+            <span className="text-[#01A7E1] text-xs font-medium border border-[#01A7E1]/30 bg-[#01A7E1]/5 px-3 py-1 rounded-full">Audio Active</span>
+          </div>
+        }
+      >
+        <Canvas camera={{ position: [1.5, 2, 0], fov: 7 }} frameloop="demand">
+          <Stage
+            adjustCamera
+            intensity={0.5}
+            shadows={"contact"}
+            environment="city"
+          >
+            <Switch
+              rotation={[0, Math.PI / 4, 0]}
+              color={colorName}
+              hexColor={hexColor || ""}
+            />
+          </Stage>
+        </Canvas>
+      </ErrorBoundary>
       <div
         className={clsx(
           "font-black-slanted absolute inset-0 -z-10 grid place-items-center text-8xl uppercase",

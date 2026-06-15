@@ -1,0 +1,439 @@
+{
+  "homepage": {
+    "id": "homepage-mock-id",
+    "uid": null,
+    "type": "homepage",
+    "tags": [],
+    "first_publication_date": "2026-06-15T12:00:00+0000",
+    "last_publication_date": "2026-06-15T12:00:00+0000",
+    "slugs": ["homepage"],
+    "linked_documents": [],
+    "lang": "en-us",
+    "alternate_languages": [],
+    "data": {
+      "slices": [
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "heading": [
+              {
+                "type": "heading1",
+                "text": "Built for\nthe Bold",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "body": [
+              {
+                "type": "heading2",
+                "text": "Typing Reinvented",
+                "spans": [],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "text": "Fall in love with the craft thanks to our professional grade keycaps and switches.",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "buy_button_text": "Buy Aero75"
+          },
+          "id": "hero-slice-id",
+          "slice_type": "hero",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "heading": [
+              {
+                "type": "heading2",
+                "text": "Aero75 Features",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "items": [
+              {
+                "size": "Large",
+                "image": {
+                  "dimensions": { "width": 1920, "height": 1080 },
+                  "alt": "The keyboard from underneath and the side showing the bottom",
+                  "copyright": null,
+                  "url": "https://images.prismic.io/nimbus-keyboards/aJOiC6Tt2nPbZ7yz_render_6.png?auto=format,compress",
+                  "id": "feat1",
+                  "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+                },
+                "text": [
+                  {
+                    "type": "paragraph",
+                    "text": "Full aluminum case. Premium materials for satisfying heft and durability.",
+                    "spans": [{ "start": 0, "end": 19, "type": "strong" }],
+                    "direction": "ltr"
+                  }
+                ]
+              },
+              {
+                "size": "Small",
+                "image": {
+                  "dimensions": { "width": 1920, "height": 1080 },
+                  "alt": "A closeup of the customizable knob on the keyboard",
+                  "copyright": null,
+                  "url": "https://images.prismic.io/nimbus-keyboards/aJOiCaTt2nPbZ7yx_render_5_angled.png?auto=format,compress",
+                  "id": "feat2",
+                  "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+                },
+                "text": [
+                  {
+                    "type": "paragraph",
+                    "text": "Interchangeable knob system. Customize your control dial to click, scroll, or press.",
+                    "spans": [{ "start": 0, "end": 28, "type": "strong" }],
+                    "direction": "ltr"
+                  }
+                ]
+              },
+              {
+                "size": "Medium",
+                "image": {
+                  "dimensions": { "width": 1920, "height": 1080 },
+                  "alt": "An angled view of the keyboard",
+                  "copyright": null,
+                  "url": "https://images.prismic.io/nimbus-keyboards/aJOiBaTt2nPbZ7yt_render_2.png?auto=format,compress",
+                  "id": "feat3",
+                  "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+                },
+                "text": [
+                  {
+                    "type": "paragraph",
+                    "text": "Cross Platform. Mac, Windows, or Linux, Aero adapts to your workflow.",
+                    "spans": [{ "start": 0, "end": 15, "type": "strong" }],
+                    "direction": "ltr"
+                  }
+                ]
+              },
+              {
+                "size": "Medium",
+                "image": {
+                  "dimensions": { "width": 1920, "height": 1080 },
+                  "alt": "The keyboard with the switches showing",
+                  "copyright": null,
+                  "url": "https://images.prismic.io/nimbus-keyboards/aJOiD6Tt2nPbZ7y3_render_9.png?auto=format,compress",
+                  "id": "feat4",
+                  "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+                },
+                "text": [
+                  {
+                    "type": "paragraph",
+                    "text": "Hot-Swappable Switches. Change your feel without any soldering.",
+                    "spans": [{ "start": 0, "end": 23, "type": "strong" }],
+                    "direction": "ltr"
+                  }
+                ]
+              },
+              {
+                "size": "Small",
+                "image": {
+                  "dimensions": { "width": 1920, "height": 1080 },
+                  "alt": "A single key illuminated and singled out",
+                  "copyright": null,
+                  "url": "https://images.prismic.io/nimbus-keyboards/aJOiEaTt2nPbZ7y5_render_11_2.png?auto=format,compress",
+                  "id": "feat5",
+                  "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+                },
+                "text": [
+                  {
+                    "type": "paragraph",
+                    "text": "Custom Aero Keycap Profile. Designed for long coding sessions.",
+                    "spans": [{ "start": 0, "end": 27, "type": "strong" }],
+                    "direction": "ltr"
+                  }
+                ]
+              },
+              {
+                "size": "Large",
+                "image": {
+                  "dimensions": { "width": 1920, "height": 1080 },
+                  "alt": "A close up of the e-ink screen showing the battery life and bluetooth connection",
+                  "copyright": null,
+                  "url": "https://images.prismic.io/nimbus-keyboards/aJOiBqTt2nPbZ7yu_render_3.png?auto=format,compress",
+                  "id": "feat6",
+                  "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+                },
+                "text": [
+                  {
+                    "type": "paragraph",
+                    "text": "E-Ink Display Screen. Show battery, status, or a custom design.",
+                    "spans": [{ "start": 0, "end": 21, "type": "strong" }],
+                    "direction": "ltr"
+                  }
+                ]
+              }
+            ]
+          },
+          "id": "bento-slice-id",
+          "slice_type": "bento_box",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "direction": "Left",
+            "phrases": [
+              { "text": "Aero Design" },
+              { "text": "Premium Aluminum" },
+              { "text": "Precision Engineering" }
+            ]
+          },
+          "id": "marquee-slice-id-1",
+          "slice_type": "marquee",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "heading": [
+              {
+                "type": "heading2",
+                "text": "Craft your Click",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "description": [
+              {
+                "type": "paragraph",
+                "text": "The Aero75 can be customized with one of four premium switch types.",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "switches": [
+              {
+                "switch": {
+                  "id": "sw-blue",
+                  "type": "switch",
+                  "tags": [],
+                  "lang": "en-us",
+                  "slug": "blue-max",
+                  "first_publication_date": "2026-06-15T12:00:00+0000",
+                  "last_publication_date": "2026-06-15T12:00:00+0000",
+                  "uid": "blue",
+                  "data": {
+                    "name": "Blue Max",
+                    "color": "#0F80E7"
+                  },
+                  "link_type": "Document",
+                  "key": "sw-blue-key",
+                  "isBroken": false
+                }
+              },
+              {
+                "switch": {
+                  "id": "sw-red",
+                  "type": "switch",
+                  "tags": [],
+                  "lang": "en-us",
+                  "slug": "red-max",
+                  "first_publication_date": "2026-06-15T12:00:00+0000",
+                  "last_publication_date": "2026-06-15T12:00:00+0000",
+                  "uid": "red",
+                  "data": {
+                    "name": "Red Max",
+                    "color": "#C92627"
+                  },
+                  "link_type": "Document",
+                  "key": "sw-red-key",
+                  "isBroken": false
+                }
+              },
+              {
+                "switch": {
+                  "id": "sw-brown",
+                  "type": "switch",
+                  "tags": [],
+                  "lang": "en-us",
+                  "slug": "brown-max",
+                  "first_publication_date": "2026-06-15T12:00:00+0000",
+                  "last_publication_date": "2026-06-15T12:00:00+0000",
+                  "uid": "brown",
+                  "data": {
+                    "name": "Brown Max",
+                    "color": "#6E3205"
+                  },
+                  "link_type": "Document",
+                  "key": "sw-brown-key",
+                  "isBroken": false
+                }
+              },
+              {
+                "switch": {
+                  "id": "sw-black",
+                  "type": "switch",
+                  "tags": [],
+                  "lang": "en-us",
+                  "slug": "black-max",
+                  "first_publication_date": "2026-06-15T12:00:00+0000",
+                  "last_publication_date": "2026-06-15T12:00:00+0000",
+                  "uid": "black",
+                  "data": {
+                    "name": "Black Max",
+                    "color": "#000000"
+                  },
+                  "link_type": "Document",
+                  "key": "sw-black-key",
+                  "isBroken": false
+                }
+              }
+            ]
+          },
+          "id": "switch-slice-id",
+          "slice_type": "switch_playground",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "direction": "Left",
+            "phrases": [
+              { "text": "Silky Smooth typing" },
+              { "text": "Hot-swappable" },
+              { "text": "Acoustic Dampening" }
+            ]
+          },
+          "id": "marquee-slice-id-2",
+          "slice_type": "marquee",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "heading": [
+              {
+                "type": "heading2",
+                "text": "Custom Keycaps",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "description": [
+              {
+                "type": "paragraph",
+                "text": "Choose from different keycap materials and see how they transform your keyboard's appearance in real-time.",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ]
+          },
+          "id": "color-changer-slice-id",
+          "slice_type": "color_changer",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "direction": "Left",
+            "phrases": [
+              { "text": "Vibrant Colors" },
+              { "text": "Fade Resistant" },
+              { "text": "PBT Doubleshot" }
+            ]
+          },
+          "id": "marquee-slice-id-3",
+          "slice_type": "marquee",
+          "slice_label": null
+        },
+        {
+          "variation": "default",
+          "version": "initial",
+          "items": [],
+          "primary": {
+            "eyebrow": "Experience Peak Performance",
+            "heading": [
+              {
+                "type": "heading2",
+                "text": "Order Yours Now",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ],
+            "button_text": "Buy Aero75",
+            "body": [
+              {
+                "type": "paragraph",
+                "text": "Free worldwide shipping • 30-day guarantee • 2-year warranty",
+                "spans": [{ "start": 0, "end": 60, "type": "strong" }],
+                "direction": "ltr"
+              },
+              {
+                "type": "paragraph",
+                "text": "Join 10,000+ satisfied customers worldwide",
+                "spans": [],
+                "direction": "ltr"
+              }
+            ]
+          },
+          "id": "purchase-slice-id",
+          "slice_type": "purchase_button",
+          "slice_label": null
+        }
+      ],
+      "meta_title": "Aero75 - Aero Keyboards",
+      "meta_description": "Introducing the all new Aero75 mechanical keyboard by Aero Keyboards",
+      "meta_image": {
+        "dimensions": { "width": 2400, "height": 1260 },
+        "alt": null,
+        "copyright": null,
+        "url": "https://images.prismic.io/nimbus-keyboards/aJOiA6Tt2nPbZ7yr_og-image.png?auto=format,compress&rect=0,0,1200,630&w=2400&h=1260",
+        "id": "meta-img",
+        "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+      }
+    }
+  },
+  "product": {
+    "id": "prod-aero75",
+    "uid": "aero75",
+    "type": "product",
+    "tags": [],
+    "first_publication_date": "2026-06-15T12:00:00+0000",
+    "last_publication_date": "2026-06-15T12:00:00+0000",
+    "slugs": ["aero75"],
+    "linked_documents": [],
+    "lang": "en-us",
+    "alternate_languages": [],
+    "data": {
+      "name": "Aero75",
+      "price": 12999,
+      "image": {
+        "dimensions": { "width": 1920, "height": 1080 },
+        "alt": "An angled view of the keyboard",
+        "copyright": null,
+        "url": "https://images.prismic.io/nimbus-keyboards/aJOiBaTt2nPbZ7yt_render_2.png?auto=format,compress",
+        "id": "prod-img",
+        "edit": { "x": 0, "y": 0, "zoom": 1, "background": "transparent" }
+      },
+      "description": [
+        {
+          "type": "paragraph",
+          "text": "The Aero75 is a premium 75% mechanical keyboard built for developers who care about performance and aesthetics. With hot-swappable switches, seamless wireless connectivity, and a knurled aluminum volume knob, it’s engineered to feel as good as it looks. Its sleek, low-profile case and diffused metal finish give it a distinct visual identity on any desk. Designed by Aero, Aero75 blends high-end materials with playful customization to elevate your workflow.",
+          "spans": [],
+          "direction": "ltr"
+        }
+      ]
+    }
+  }
+}
